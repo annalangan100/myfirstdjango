@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}
+   Books published in {{ year }}
+{% endblock %}
+
+{% block content %}
+{% if is_category_view and is_year_view %}
+    <h1>Books in category "{{ category }}" published in {{ year }}</h1>
+{% elif is_category_view %}
+    <h1>Books in category "{{ category }}"</h1>
+{% else %}
+    <h1>Books published in {{ year }}</h1>
+{% endif %}
+
+{% if books %}
+    <ul>
+    {% for book in books %}
+        <li>{{ book.title }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No books found.</p>
+{% endif %}
+
+<a href="/books/">← Back to all books</a>
+{% endblock %}
